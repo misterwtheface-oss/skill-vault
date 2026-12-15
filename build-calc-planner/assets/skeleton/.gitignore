@@ -1,0 +1,16 @@
+# --- <GameName> Build Calculator ---
+# Rule of thumb: if the SPA doesn't load it at runtime, it doesn't belong here.
+
+node_modules/
+*.log
+.DS_Store
+
+# raw / intermediate data that is NOT the shipped subset
+data/_raw/
+assets/_full_export/
+
+# the datamine workspace lives as a SIBLING (_<acronym>_extract) and is never
+# committed here. If you ever nest it, ignore it:
+# _*_extract/
+
+# NOTE: data.js IS committed on purpose — GitHub Pages serves it directly.

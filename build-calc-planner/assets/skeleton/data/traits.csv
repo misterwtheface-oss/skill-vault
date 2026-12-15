@@ -1,0 +1,4 @@
+id,name,color,icon,blurb
+melee,Melee,#b5432f,,Up-close physical damage.
+defense,Defense,#3a6ea5,,Mitigation and survivability.
+fortune,Fortune,#d4af37,,Luck and loot scaling.

@@ -6,3 +6,5 @@ Thumbs.db
 # Public export allowlist: every skill folder stays local (vaulted, never pushed) unless listed here.
 /*/
 !/user-context-harness/
+!/build-calc-planner/
+!/impeccable/

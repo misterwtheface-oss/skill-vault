@@ -1,0 +1,6 @@
+id,name,icon,requires,traits,conflicts,stats,blurb
+sword,Iron Sword,,[],[melee],[],[damage:10,speed:2],A dependable starter blade.
+shield,Oak Shield,,[],[defense],[melee],[armor:8],Sturdy wooden guard; wants you to stand your ground.
+greatsword,Greatsword,,[sword],[melee],[],[damage:25,speed:-1],Heavy two-hander; forged from an Iron Sword.
+amulet,Lucky Amulet,,[],[fortune],[],[luck:5,damage:3],Tips fate in your favor.
+dagger,Twin Daggers,,[],[melee,fortune],[],[damage:6,speed:5,luck:2],Quick strikes that dig for loot.

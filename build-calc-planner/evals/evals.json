@@ -1,0 +1,47 @@
+{
+  "skill_name": "build-calc-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "ok i just finished datamining Cult of the Lamb into a folder called _cotl_extract next to my other projects. now i want to start building a little web tool where people can plan out their curse/tarot card builds and see the totals. can you get a project going?",
+      "expected_output": "Enters SPA Architect Mode. Pre-flight: picks acronym 'cotl', detects/asks about the _cotl_extract sibling workspace, confirms a project dir. Captures core mechanics (curses/tarot cards) and P0 features, confirms the build-first + overlay-driven selection UX as the default, plays back a P0/P1/P2 plan, and waits for approval before writing. On approval: creates SPEC_PLAN.md, WIKI_CONTEXT.md (with datamine access notes + shipped-vs-gitignored), Progress.md, and a runnable vanilla skeleton (index.html/app.js/styles.css/build-data.mjs with guardrails/tools/serve.mjs/.gitignore) wired for the P0 flow: a build-first home view, clicking a slot opens a statically-sized selector overlay on #overlay-root (pinned header/footer, scrolling body), a refreshOverlay that preserves scrollTop, and live totals. Then git init (no push).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "i want to make a talent calculator SPA for Path of Exile clone i've been playing, host it on github pages like my other calculators. i don't have any data extracted yet though",
+      "expected_output": "Recognizes there is no datamine workspace and does NOT fabricate data. Recommends running the game-datamine skill first to produce a _<acronym>_extract workspace, OR offers to scaffold the skeleton against a small sample dataset with 'wire real data' as the top P1 backlog item. Still follows the plan-then-approve flow and creates the planning artifacts + guardrailed skeleton once scope is agreed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "set up a new build planner for Brotato — vanilla stack like my VS calculator, mobile first. it should let me pick weapons and items and stack up the stats. weapons.csv and items.csv are already in a scratch folder",
+      "expected_output": "Picks acronym (e.g. 'brotato'/'brt'), taps the existing CSVs as the data source, confirms directory and P0 feature set, and after approval scaffolds a mobile-first vanilla skeleton with window.<ACRONYM>_DATA, localStorage under '<acronym>bc.*', and build-data.mjs guardrails that resolve references/assets and fail the build on unresolved refs. Verifies the skeleton runs, seeds Progress.md, git init without pushing.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "can you add a save/share builds feature to my existing vampire survivors calculator?",
+      "expected_output": "Does NOT trigger a new scaffold. Recognizes this is editing an existing project, not creating a new one, and helps extend the existing calculator instead of re-scaffolding. (Negative/near-miss case: shares keywords 'builds' and 'calculator' but the game is already scaffolded.)",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "start me a build calculator for Hades. but i don't want any popups or modals — i want everything on one page, the boon list always visible on the left and the build on the right, no clicking into overlays.",
+      "expected_output": "Still enters SPA Architect Mode and scaffolds the project, but recognizes the user is explicitly opting OUT of the house overlay-driven default. Does NOT silently force overlays; acknowledges the request, confirms the always-visible two-column (list | build) layout as a deliberate deviation, and still carries the non-negotiable pieces that are UX-agnostic: mobile-first, palette in CSS variables, scroll-preservation on re-render (no page-jump), localStorage under '<acronym>bc.*', and build-data.mjs hygiene guardrails. Notes the deviation from the overlay convention in SPEC_PLAN.md/Progress.md so a future session knows it was intentional.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "let's start a build calculator for Remnant 2. every weapon/mod/ring has archetype tags and i really want the tool to show me which of my equipped pieces share tags so i can lean into a synergy, plus a proper stat sheet showing base vs bonuses vs total. i've got the data in a _remnant_extract folder.",
+      "expected_output": "Enters SPA Architect Mode and reads references/trait-and-stat-conventions.md before finalizing the data model. Models the archetype TAGS as structured data, not prose: a trait/tag table (id, name, color, icon) plus a `traits` list column on each element, and asks whether a separate 'conflict' channel is needed. Plans the synergy view as a cross-reference matrix (traits × equipped elements, shared-count sorting, glyph cells, latent conditionals excluded from Shared) as a P1 target while ensuring the P0 data foundation supports it. Specs the stat readout as a GRID stat table with fixed Base | bonus-source(s) | Total columns and the pos/neg/capped colour language — not a flat key:value list — and notes the 'no cell shows two numbers' / fold-flat-into-base rule if any stat is multiplicative. build-data.mjs resolves trait references and fails on a dangling tag. Trait colours come from the data via --aff-color/--aff-text, never hard-coded per-tag CSS. Follows the plan-then-approve flow before writing.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "scaffold a build calculator for Cassette Beasts, i mostly use my phone so make sure it feels right on mobile. data's in _cb_extract.",
+      "expected_output": "Enters SPA Architect Mode and reads references/ui-conventions.md before designing the UI. Follows the plan-then-approve flow, then scaffolds a mobile-first skeleton that honors the mobile interaction rules specifically: the selector's search input is NOT auto-focused on touch (the .focus() call is gated behind a coarse-pointer/matchMedia check so opening the overlay never raises the on-screen keyboard uninvited). Sprite tiles are sprite-dominant — icons sized to ~65%+ of their container against the container (not a fixed px) with a standard aspect-ratio frame so mixed-size source sprites render uniformly. The selector overlay has a FIXED frame size (explicit height, not just max-height) so typing in the search box shrinks the result list, not the overlay container. Also carries the standing house pieces: build-first overlay UX, scroll-preservation on re-render, overscroll containment, localStorage under 'cbbc.*', and build-data.mjs hygiene guardrails.",
+      "files": []
+    }
+  ]
+}

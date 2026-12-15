@@ -12,6 +12,10 @@ own assets relative to `SKILL.md`, so the folder can be moved as a unit.
 - `user-context-harness/` — first-week setup for Claude Code: installs the tools Claude needs (no-admin routes for work laptops), then house rules and a project map (built 2026-10-31, toolchain-first refactor 2026-11-02). Also published standalone at https://github.com/misterwtheface-oss/user-context-harness (this folder is the source;
   publish with `git subtree push --prefix=user-context-harness https://github.com/misterwtheface-oss/user-context-harness.git main`
   from inside `skill_vault/` after committing here)
+- `build-calc-planner/` — plan and scaffold a static build-calculator site for a game: data extraction, SPA skeleton,
+  house UI conventions, cache-correct service worker, GitHub Pages deploy (published 2026-12-14).
+- `impeccable/` — design skill (Apache 2.0, see its LICENSE / NOTICE) plus `HOUSE.md`, our house rules on top of it
+  (published 2026-12-14).
 
 ## Install from this repo (another machine)
 
